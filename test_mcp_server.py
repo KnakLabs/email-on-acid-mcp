@@ -35,15 +35,15 @@ async def call_tool(session, tool_name, arguments=None):
     result = await session.call_tool(tool_name, arguments)
 
     # Prefer structured content - it preserves the tool's exact return shape
-    # (FastMCP wraps non-object returns as {"result": ...})
-    if result and result.structuredContent is not None:
-        sc = result.structuredContent
+    # (MCPServer wraps non-object returns as {"result": ...})
+    if result and result.structured_content is not None:
+        sc = result.structured_content
         if isinstance(sc, dict) and set(sc.keys()) == {'result'}:
             return sc['result']
         return sc
 
     if result and result.content:
-        # Fallback: FastMCP serializes a list return as one content block per item
+        # Fallback: MCPServer serializes a list return as one content block per item
         parsed = []
         for block in result.content:
             try:

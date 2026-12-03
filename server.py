@@ -17,13 +17,13 @@ from typing import Any, Optional
 
 import httpx
 from dotenv import load_dotenv
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
 load_dotenv(Path(__file__).parent / ".env")
 
 BASE_URL = "https://api.emailonacid.com/v5"
 
-mcp = FastMCP("email-on-acid")
+mcp = MCPServer("email-on-acid")
 
 
 @functools.lru_cache(maxsize=1)
